@@ -308,20 +308,22 @@ export class Receiver {
      * Send the data collected from the tag to the
      * tag reader
      */
-    private sendTagData(currentTag: string): void {
-        const tag = this.tags.get(currentTag);
-        if (tag) {
-            info(
-                'Sending to tag %s the packet %O',
-                tag.name,
-                this.currentPacket,
+    sendTagData(currentTag) {
+    const tag = this.tags.get(currentTag);
+    if (tag) {
+        if (this.currentPacket.includes('!empty')) {
+            this.currentPacket = this.currentPacket.map((item) =>
+                item === '!empty' ? '!done' : item
             );
-            tag.callback(this.currentPacket);
-        } else {
-            throw new RosException('UNREGISTEREDTAG');
         }
-        this.cleanUp();
+        info('Sending to tag %s the packet %O', tag.name, this.currentPacket);
+        tag.callback(this.currentPacket);
     }
+    else {
+        error('Received data on unregistered tag %s, ignoring packet %O', currentTag, this.currentPacket);
+    }
+    this.cleanUp();
+}
 
     /**
      * Clean the current packet, tag and reply state
