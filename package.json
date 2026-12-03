@@ -1,10 +1,11 @@
 {
     "name": "node-routeros",
-    "version": "1.6.9",
+    "version": "1.7.0",
     "description": "Mikrotik Routerboard RouterOS API for NodeJS",
     "main": "./dist/index",
     "types": "./dist/index",
     "scripts": {
+        "prepare": "npm run tsc:build",
         "prepublishOnly": "rimraf ./dist && tsc",
         "test": "rimraf ./dist && tsc && ENV=testing mocha",
         "tsc:build": "rimraf ./dist && tsc",
@@ -32,12 +33,12 @@
         "dotenv": "^8.2.0",
         "mocha": "^4.1.0",
         "prettier": "^2.0.4",
-        "rimraf": "^2.6.2",
-        "source-map-support": "^0.5.16",
-        "typescript": "^3.8.3"
+        "source-map-support": "^0.5.16"
     },
     "dependencies": {
         "debug": "*",
-        "iconv-lite": "*"
+        "iconv-lite": "*",
+        "rimraf": "^2.6.2",
+        "typescript": "^3.8.3"
     }
 }
