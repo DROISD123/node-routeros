@@ -9,7 +9,8 @@
         "prepublishOnly": "rimraf ./dist && tsc",
         "test": "rimraf ./dist && tsc && ENV=testing mocha",
         "tsc:build": "rimraf ./dist && tsc",
-        "tsc:build:watch": "rimraf ./dist && tsc -w"
+        "tsc:build:watch": "rimraf ./dist && tsc -w",
+        "tsc:build": "rimraf ./dist && tsc --skipLibCheck",
     },
     "repository": {
         "type": "git",
